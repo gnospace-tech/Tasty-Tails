@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tasty Tails Seafood – Crawfish Drive-Thru</title>
+  <style>
+    :root {
+      --red: #c62828;
+      --dark-red: #8e0000;
+      --green: #1b5e20;
+      --cream: #fff7e6;
+      --gold: #ffca28;
+      --dark: #1b1b1b;
+      --max-width: 1100px;
+      --radius: 10px;
+      --shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: #111;
+      color: #fdfdfd;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--dark-red), #e53935);
+      color: #fff;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.35);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      background: rgba(0,0,0,0.18);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.08), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.06), transparent 55%),
+        url("https://images.pexels.com/photos/7187396/pexels-photo-7187396.jpeg?auto=compress&cs=tinysrgb&w=1600")
+        center/cover fixed;
+      position: relative;
+      color: #fff;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(0,0,0,0.7),
+        rgba(198,40,40,0.78)
+      );
+      mix-blend-mode: multiply;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 4.5rem 1rem 4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.75rem;
+      background: rgba(0,0,0,0.55);
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 0.8rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-badge span {
+      background: var(--gold);
+      color: #000;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.7rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-highlight {
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      max-width: 28rem;
+      font-size: 0.98rem;
+      opacity: 0.95;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s, color 0.18s;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #1b1b1b;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0,0,0,0.3);
+    }
+
+    .hero-note {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      margin-top: 0.6rem;
+    }
+
+    .hero-card {
+      background: rgba(255,247,230,0.97);
+      color: #222;
+      padding: 1.4rem 1.2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .hero-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+      color: var(--dark-red);
+    }
+
+    .hero-hours,
+    .hero-contact,
+    .hero-location {
+      font-size: 0.88rem;
+    }
+
+    .hero-hours strong,
+    .hero-location strong {
+      color: var(--dark-red);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(27,94,32,0.08);
+      color: var(--green);
+      border: 1px solid rgba(27,94,32,0.2);
+      margin-top: 0.1rem;
+    }
+
+    /* Sections */
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2.5rem 1rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #e0e0e0;
+      max-width: 32rem;
+      margin-bottom: 1.8rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-card {
+      background: #1e1e1e;
+      padding: 1.4rem 1.3rem;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+      font-size: 0.92rem;
+    }
+
+    .about-list {
+      margin-top: 0.6rem;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .about-list li::before {
+      content: "• ";
+      color: var(--gold);
+    }
+
+    .about-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      margin-bottom: 0.5rem;
+      color: #ffeb3b;
+    }
+
+    .about-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(255,255,255,0.12);
+    }
+
+    /* Menu */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .menu-item {
+      background: #1e1e1e;
+      padding: 1.15rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .menu-item h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .menu-item .price {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+      font-size: 0.75rem;
+    }
+
+    .tag {
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.15);
+      opacity: 0.9;
+    }
+
+    /* Location & map */
+    .location-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .map-box {
+      background: #1e1e1e;
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .map-placeholder {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      height: 260px;
+      background: radial-gradient(circle at top, #4caf50, #1b5e20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.88rem;
+      text-align: center;
+      padding: 0.8rem;
+    }
+
+    .map-placeholder small {
+      opacity: 0.9;
+    }
+
+    .location-info {
+      font-size: 0.9rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .location-info h3 {
+      font-size: 1.05rem;
+    }
+
+    .location-info a.button-link {
+      display: inline-flex;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #212121;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    form {
+      background: #1e1e1e;
+      padding: 1.4rem 1.2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.9rem;
+    }
+
+    .field {
+      margin-bottom: 0.9rem;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 0.55rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #121212;
+      color: #f5f5f5;
+      font: inherit;
+      resize: vertical;
+      min-height: 42px;
+    }
+
+    .field textarea {
+      min-height: 90px;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(255,202,40,0.35);
+    }
+
+    .contact-notes {
+      font-size: 0.86rem;
+      color: #e0e0e0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 1.4rem 1rem 2rem;
+      background: #050505;
+      font-size: 0.78rem;
+      color: #bdbdbd;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .socials a {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    /* Utility */
+    .text-gold {
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-name">Tasty Tails Seafood</div>
+        <div class="brand-tagline">Crawfish & seafood drive-thru – LaPlace, LA</div>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#location">Location</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span>Seasonal</span>
+          <div>Santa says these crawfish were naughty…</div>
+        </div>
+        <h1 class="hero-title">
+          Drive-Thru <span class="hero-highlight">Crawfish</span><br />
+          Big Flavor. No Fuss.
+        </h1>
+        <p class="hero-subtitle">
+          Roll up, pop the trunk, and roll out with a hot sack of juicy,
+          perfectly seasoned crawfish and all the fixin’s – no boiling pot needed.
+        </p>
+        <div class="hero-cta">
+          <a href="tel:+1-000-000-0000" class="btn-primary">
+            Call to Order
+          </a>
+          <a href="#menu" class="btn-outline">
+            View Seasonal Menu
+          </a>
+        </div>
+        <p class="hero-note">
+          <strong>Holiday note:</strong> <span class="hero-highlight">Crawfish will not be here for Christmas</span> –
+          but we’ll keep you posted when the season kicks off!
+        </p>
+      </div>
+
+      <aside class="hero-card">
+        <h3>Visit Tasty Tails</h3>
+        <div class="hero-location">
+          <strong>Address</strong><br />
+          2928 US-51<br />
+          LaPlace, Louisiana<br />
+          <span class="pill">Drive-thru pickup • Easy in & out</span>
+        </div>
+        <div class="hero-hours">
+          <strong>Hours</strong><br />
+          Thu – Sun: 11 AM – 8 PM<br />
+          <em>(Update these hours to your real ones.)</em>
+        </div>
+        <div class="hero-contact">
+          <strong>Phone</strong><br />
+          <a href="tel:+1-000-000-0000">(000) 000-0000</a><br />
+          <strong>Facebook</strong><br />
+          <a href="https://facebook.com" target="_blank" rel="noopener">
+            @TastyTailsSeafood
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2 class="section-title">About Tasty Tails</h2>
+    <p class="section-subtitle">
+      A local, family-run crawfish drive-thru serving big flavor, big laughs, and
+      hot sacks of seafood that taste like a backyard boil – without the cleanup.
+    </p>
+
+    <div class="about-grid">
+      <div>
+        <div class="about-badge">
+          ❤️ Family Owned &nbsp; • &nbsp; 🦞 Louisiana Proud
+        </div>
+        <div class="about-card">
+          We started Tasty Tails with one goal: bring that
+          <span class="text-gold">“porch full of friends and newspaper on the table”</span>
+          feeling to a drive-thru window. Every batch is boiled slow, seasoned heavy,
+          and served with a smile.
+          <ul class="about-list">
+            <li>Fresh, hot crawfish in season – sold by the pound or by the sack.</li>
+            <li>Drive-thru only for quick pickup and easy weeknight dinners.</li>
+            <li>Rotating extras: shrimp, crab, turkey necks, corn, potatoes & more.</li>
+            <li>Fun seasonal promos and shirt designs to match our spicy attitude.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="about-image">
+        <!-- You can swap this image URL for a real photo of your stand -->
+        <img src="https://images.pexels.com/photos/7187397/pexels-photo-7187397.jpeg?auto=compress&cs=tinysrgb&w=1600"
+             alt="Crawfish boil at Tasty Tails" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu">
+    <h2 class="section-title">Seasonal Menu</h2>
+    <p class="section-subtitle">
+      Availability changes with the season. Check Facebook or call ahead for
+      today’s pots.
+    </p>
+
+    <div class="menu-grid">
+      <article class="menu-item">
+        <h3>Boiled Crawfish</h3>
+        <div class="price">Market price • Sold by the lb</div>
+        <p>
+          Classic Louisiana crawfish boiled in our signature blend of spices with
+          garlic, lemon, and a little extra kick.
+        </p>
+        <div class="tag-row">
+          <span class="tag">🦞 Juicy & spicy</span>
+          <span class="tag">🔥 Custom spice level</span>
+        </div>
+      </article>
+
+      <article class="menu-item">
+        <h3>Combo Sack</h3>
+        <div class="price">Perfect for 2–4 people</div>
+        <p>
+          Crawfish, corn, potatoes, sausage & extras bundled up in one heavy sack.
+          Grab, go, and dump it on the table.
+        </p>
+        <div class="tag-row">
+          <span class="tag">👨‍👩‍👧‍👦 Family night</span>
+          <span class="tag">🥔 Corn & potatoes</span>
+        </div>
+      </article>
+
+      <article class="menu-item">
+        <h3>Extras & Add-Ons</h3>
+        <p>
+          Shrimp, crab legs, turkey necks, extra corn & potatoes, dipping sauces
+          and more. Ask what’s in the pot today!
+        </p>
+        <div class="tag-row">
+          <span class="tag">🦐 Shrimp (when available)</span>
+          <span class="tag">🦀 Crab legs</span>
+        </div>
+      </article>
+
+      <article class="menu-item">
+        <h3>Merch & Shirts</h3>
+        <p>
+          Spicy T-shirts, hoodies, and holiday designs featuring our crawfish
+          characters – limited runs each season.
+        </p>
+        <div class="tag-row">
+          <span class="tag">👕 Limited drops</span>
+          <span class="tag">🎄 Holiday designs</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section id="location">
+    <h2 class="section-title">Location & Directions</h2>
+    <p class="section-subtitle">
+      Find us right on US-51 with plenty of room to pull through, grab your boil,
+      and get back on the road.
+    </p>
+
+    <div class="location-grid">
+      <div class="map-box">
+        <div class="map-placeholder">
+          <div>
+            <strong>Map goes here</strong><br /><br />
+            <small>
+              In your real site, replace this box with a Google Maps embed for
+              “2928 US-51, LaPlace, LA”.
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <div class="location-info">
+        <h3>Pull Up & Roll Out</h3>
+        <p>
+          <strong>Address:</strong><br />
+          2928 US-51<br />
+          LaPlace, LA 70068
+        </p>
+        <p>
+          Look for the crawfish signs, follow the cones, and we’ll have your
+          order hot and ready at the window.
+        </p>
+        <a class="button-link"
+           href="https://www.google.com/maps/search/?api=1&query=2928+US-51+LaPlace+LA"
+           target="_blank" rel="noopener">
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="section-title">Contact & Catering</h2>
+    <p class="section-subtitle">
+      Need a big order for a party, office lunch, or parade route? Reach out and
+      we’ll help you plan the perfect boil.
+    </p>
+
+    <div class="contact-grid">
+      <form>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" placeholder="Best number to reach you" />
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us about your event or questions..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">
+          Send (demo button)
+        </button>
+        <p style="font-size:0.75rem; margin-top:0.4rem; opacity:0.8;">
+          This is a sample form (it won’t actually send). Your web person can hook
+          it up to email or a form service.
+        </p>
+      </form>
+
+      <div class="contact-notes">
+        <p><strong>Quick contact:</strong></p>
+        <p>
+          📞 Phone: <a href="tel:+1-000-000-0000">(000) 000-0000</a><br />
+          👍 Facebook: <a href="https://facebook.com" target="_blank" rel="noopener">
+            @TastyTailsSeafood
+          </a>
+        </p>
+        <p>
+          For the latest boil times, pop-up days, and holiday hours,
+          <span class="text-gold">check our Facebook page</span> – we post updates
+          there first.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> Tasty Tails Seafood. All rights reserved.</div>
+      <div class="socials">
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+        <a href="#hero">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer automatically
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
